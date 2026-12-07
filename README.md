@@ -2,13 +2,13 @@
 
 > Protótipo SaaS demonstrativo para análise inicial de marcas, classificação de risco, exploração das Classes de Nice e simulação de uma jornada digital de contratação.
 
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?logo=css3&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-Deploy-000000?logo=vercel&logoColor=white)
-![SaaS](https://img.shields.io/badge/Product-SaaS%20Prototype-7952B3)
-![UX](https://img.shields.io/badge/UX-Product%20Experience-FF69B4)
-![Status](https://img.shields.io/badge/Status-Prototype-orange)
+![JavaScript](docs/badges/badge-a381f99f44a9982c87bc.svg)
+![HTML5](docs/badges/badge-0bc2c10450e131229b3b.svg)
+![CSS3](docs/badges/badge-9ad50b3e5687fcfbd8de.svg)
+![Vercel](docs/badges/badge-98532d50cf9377865abd.svg)
+![SaaS](docs/badges/badge-ca1bd96c08ff201273b9.svg)
+![UX](docs/badges/badge-fa2282cd5d4ee38f058e.svg)
+![Status](docs/badges/badge-1480d839757d9f6a5dec.svg)
 
 ## English Overview
 
