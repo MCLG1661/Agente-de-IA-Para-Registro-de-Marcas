@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("plan-price");
 
 
-    planNameElement.textContent = plan;
+    planNameElement.textContent = localize(plan);
 
     planPriceElement.textContent =
         formatCurrency(prices[plan]);
@@ -84,6 +84,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // ------------------------------------------------------
 
     let currentMethod = "cc";
+    document.addEventListener("localechange", () => {
+        planNameElement.textContent = localize(plan);
+        planPriceElement.textContent = formatCurrency(prices[plan]);
+        const choice = installmentsSelect.selectedIndex;
+        populateInstallments(installmentsSelect, prices[plan]);
+        installmentsSelect.selectedIndex = choice;
+        updateActionButton(confirmButton, currentMethod);
+    });
 
 
     // ------------------------------------------------------
@@ -169,8 +177,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 alert(
                     "SMART-DEMO-PIX-000000000\n\n" +
-                    "Código exclusivamente demonstrativo. " +
-                    "Não realize pagamentos."
+                    localize("Código exclusivamente demonstrativo. ") +
+                    localize("Não realize pagamentos.")
                 );
 
             }
@@ -188,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
         () => {
 
             const methodNames = {
-                cc: "Cartão",
+                cc: localize("Cartão"),
                 pix: "Pix",
                 boleto: "Boleto"
             };
@@ -199,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             const confirmed = window.confirm(
-                `Simular contratação do plano ${plan} ` +
+                english ? `Simulate the ${localize(plan)} plan using ${methodName}? No actual charge will occur.` : `Simular contratação do plano ${plan} ` +
                 `utilizando ${methodName}?\n\n` +
                 "Nenhuma cobrança real será realizada."
             );
@@ -220,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             alert(
-                `Simulação concluída!\n\n` +
+                english ? `Simulation complete. Plan: ${localize(plan)}. Method: ${methodName}. No funds were transferred.` : `Simulação concluída!\n\n` +
                 `Plano demonstrativo: ${plan}\n` +
                 `Método: ${methodName}\n\n` +
                 "Nenhuma transação financeira foi realizada."
@@ -243,12 +251,12 @@ document.addEventListener("DOMContentLoaded", () => {
 function formatCurrency(value) {
 
     if (value === 0) {
-        return "Grátis";
+        return localize("Grátis");
     }
 
 
     return value.toLocaleString(
-        "pt-BR",
+        english ? "en-US" : "pt-BR",
         {
             style: "currency",
             currency: "BRL"
@@ -282,7 +290,7 @@ function populateInstallments(
 
         option.value = "1";
         option.textContent =
-            "Plano gratuito";
+            localize("Plano gratuito");
 
         selectElement.appendChild(option);
 
@@ -307,9 +315,9 @@ function populateInstallments(
 
 
         option.textContent =
-            `${installments}x de ` +
+            (english ? `${installments} × ` : `${installments}x de `) +
             `${formatCurrency(installmentValue)}` +
-            `${installments === 1 ? " (à vista)" : ""}`;
+            `${installments === 1 ? (english ? " (in full)" : " (à vista)") : ""}`;
 
 
         selectElement.appendChild(option);
@@ -334,14 +342,14 @@ function updateActionButton(
 
 
     const labels = {
-        cc: "Simular Pagamento com Cartão",
-        pix: "Simular Pagamento com Pix",
-        boleto: "Simular Emissão de Boleto"
+        cc: localize("Simular Pagamento com Cartão"),
+        pix: localize("Simular Pagamento com Pix"),
+        boleto: localize("Simular Emissão de Boleto")
     };
 
 
     button.textContent =
         labels[method] ||
-        "Simular Contratação";
+        localize("Simular Contratação");
 
 }

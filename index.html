@@ -13,9 +13,11 @@
     <title>SMART — Análise de Marcas</title>
 
     <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="locale.css">
 </head>
 
 <body>
+    <div class="language-bar"><button id="locale" type="button" aria-label="Idioma / Language">PT → EN</button></div>
 
     <div id="app-container" class="container plan-basico">
 
@@ -147,7 +149,7 @@
 
                 <!-- LOADING -->
 
-                <div id="loading" class="hidden">
+                <div role="status" id="loading" class="hidden">
 
                     <div class="spinner"></div>
 
@@ -160,7 +162,7 @@
 
                 <!-- RESULTADO -->
 
-                <div id="resultado" class="hidden">
+                <div aria-live="polite" id="resultado" class="hidden">
 
                     <div class="result-header">
 
@@ -466,6 +468,7 @@
          DEPENDÊNCIAS
     ========================================================== -->
 
+    <script src="locale.js"></script>
     <script
         src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
     ></script>
