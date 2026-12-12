@@ -11,6 +11,7 @@
 
 const plans = ["Básico", "Profissional", "Premium"];
 
+let lastAnalysis;
 let pendingAnalysis = null;
 const savedPlan = localStorage.getItem("smart-demo-plan");
 
@@ -86,7 +87,7 @@ function updatePlanUI() {
     const appContainer = document.getElementById("app-container");
 
     if (planNameEl) {
-        planNameEl.textContent = currentPlan;
+        planNameEl.textContent = localize(currentPlan);
     }
 
     if (!appContainer) {
@@ -132,11 +133,12 @@ function populateClassSelect() {
     classeSelect.innerHTML =
         '<option value="">Selecione a classe de produtos/serviços...</option>';
 
+    classeSelect.options[0].textContent = localize(classeSelect.options[0].textContent);
     niceClasses.forEach((cls) => {
         const option = document.createElement("option");
 
         option.value = cls.id;
-        option.textContent = `Classe ${cls.id}: ${cls.description}`;
+        option.textContent = english ? `Class ${cls.id}: ${classNames[cls.id-1]}` : `Classe ${cls.id}: ${cls.description}`;
 
         classeSelect.appendChild(option);
     });
@@ -189,13 +191,13 @@ function analisarMarca() {
     const classe = classeSelect.value;
 
     if (!nomeMarca) {
-        alert("Digite o nome da marca para iniciar a análise demonstrativa.");
+        alert(localize("Digite o nome da marca para iniciar a análise demonstrativa."));
         marcaInput.focus();
         return;
     }
 
     if (!classe) {
-        alert("Selecione uma classe de produtos ou serviços.");
+        alert(localize("Selecione uma classe de produtos ou serviços."));
         classeSelect.focus();
         return;
     }
@@ -206,9 +208,7 @@ function analisarMarca() {
     resultado.classList.add("hidden");
     loading.classList.remove("hidden");
 
-    console.log(
-        `Executando análise demonstrativa da marca "${nomeMarca}" na classe ${classe}.`
-    );
+
 
     clearTimeout(pendingAnalysis);
     pendingAnalysis = setTimeout(() => {
@@ -230,6 +230,7 @@ function analisarMarca() {
 // ----------------------------------------------------------
 
 function executarAnaliseDemonstrativa(nomeMarca, classe) {
+    lastAnalysis = [nomeMarca, classe];
     const score = gerarScoreDemonstrativo(
         nomeMarca,
         classe
@@ -253,63 +254,63 @@ function executarAnaliseDemonstrativa(nomeMarca, classe) {
 
     if (risco === "high") {
         badge.className = "risk-badge risk-high";
-        badge.textContent = "Risco Demonstrativo: Alto";
+        badge.textContent = localize("Risco Demonstrativo: Alto");
 
         dadosResultado = {
             conflitos: [
-                "O hash gerou uma classificação ilustrativa alta; nenhuma base de marcas foi consultada.",
-                "A classificação não avalia características reais do nome."
+                localize("O hash gerou uma classificação ilustrativa alta; nenhuma base de marcas foi consultada."),
+                localize("A classificação não avalia características reais do nome.")
             ],
 
             sugestoes: [
-                "Avaliar variações mais distintivas para o nome pretendido.",
-                "Realizar pesquisa oficial antes de qualquer decisão sobre registro."
+                localize("Avaliar variações mais distintivas para o nome pretendido."),
+                localize("Realizar pesquisa oficial antes de qualquer decisão sobre registro.")
             ],
 
             passos: [
-                "Consultar as ferramentas oficiais disponíveis para pesquisa de marcas.",
-                "Considerar orientação profissional especializada antes do depósito."
+                localize("Consultar as ferramentas oficiais disponíveis para pesquisa de marcas."),
+                localize("Considerar orientação profissional especializada antes do depósito.")
             ]
         };
 
     } else if (risco === "medium") {
         badge.className = "risk-badge risk-medium";
-        badge.textContent = "Risco Demonstrativo: Moderado";
+        badge.textContent = localize("Risco Demonstrativo: Moderado");
 
         dadosResultado = {
             conflitos: [
-                "O hash gerou uma classificação ilustrativa moderada; nenhuma similaridade foi medida.",
-                "O resultado não permite concluir sobre a disponibilidade da marca."
+                localize("O hash gerou uma classificação ilustrativa moderada; nenhuma similaridade foi medida."),
+                localize("O resultado não permite concluir sobre a disponibilidade da marca.")
             ],
 
             sugestoes: [
-                "Pesquisar grafias, radicais e expressões semelhantes.",
-                "Verificar marcas relacionadas à classe selecionada."
+                localize("Pesquisar grafias, radicais e expressões semelhantes."),
+                localize("Verificar marcas relacionadas à classe selecionada.")
             ],
 
             passos: [
-                "Realizar pesquisa oficial de anterioridade.",
-                "Avaliar os resultados antes de iniciar eventual pedido de registro."
+                localize("Realizar pesquisa oficial de anterioridade."),
+                localize("Avaliar os resultados antes de iniciar eventual pedido de registro.")
             ]
         };
 
     } else {
         badge.className = "risk-badge risk-low";
-        badge.textContent = "Risco Demonstrativo: Baixo";
+        badge.textContent = localize("Risco Demonstrativo: Baixo");
 
         dadosResultado = {
             conflitos: [
-                "O hash gerou uma classificação ilustrativa baixa; conflitos reais não foram pesquisados."
+                localize("O hash gerou uma classificação ilustrativa baixa; conflitos reais não foram pesquisados.")
             ],
 
             sugestoes: [
-                "Mesmo com risco demonstrativo baixo, realize pesquisa oficial de anterioridade.",
-                "Avalie também aspectos nominativos, figurativos e mercadológicos da marca."
+                localize("Mesmo com risco demonstrativo baixo, realize pesquisa oficial de anterioridade."),
+                localize("Avalie também aspectos nominativos, figurativos e mercadológicos da marca.")
             ],
 
             passos: [
-                "Consultar as fontes oficiais aplicáveis.",
-                "Confirmar a estratégia de proteção antes de eventual pedido de registro."
+                localize("Consultar as fontes oficiais aplicáveis."),
+                localize("Confirmar a estratégia de proteção antes de eventual pedido de registro.")
             ]
         };
     }
@@ -351,6 +352,7 @@ function preencherLista(items, container) {
 // ----------------------------------------------------------
 
 function limparPesquisa() {
+    lastAnalysis = null;
     clearTimeout(pendingAnalysis);
     pendingAnalysis = null;
     const marcaInput = document.getElementById("marcaInput");
@@ -375,7 +377,7 @@ function limparPesquisa() {
 function exportarPDF() {
     if (currentPlan !== "Premium") {
         alert(
-            "A exportação para PDF representa uma funcionalidade Premium no protótipo SMART."
+            localize("A exportação para PDF representa uma funcionalidade Premium no protótipo SMART.")
         );
         return;
     }
@@ -387,13 +389,13 @@ function exportarPDF() {
         "Relatorio";
 
     if (!elemento || elemento.classList.contains("hidden")) {
-        alert("Execute uma análise antes de gerar o relatório.");
+        alert(localize("Execute uma análise antes de gerar o relatório."));
         return;
     }
 
     if (!window.jspdf || !window.html2canvas) {
         alert(
-            "Não foi possível carregar os recursos necessários para gerar o PDF."
+            localize("Não foi possível carregar os recursos necessários para gerar o PDF.")
         );
         return;
     }
@@ -445,7 +447,7 @@ function exportarPDF() {
 
 function iniciarUpgrade(targetPlan) {
     if (!plans.includes(targetPlan)) {
-        alert("Plano inválido.");
+        alert(localize("Plano inválido."));
         return;
     }
 
@@ -461,3 +463,12 @@ function iniciarUpgrade(targetPlan) {
     window.location.href =
         `pagamento.html?plan=${encodeURIComponent(targetPlan)}`;
 }
+
+document.addEventListener('localechange', () => {
+    const select = document.getElementById('classeSelect');
+    const value = select.value;
+    populateClassSelect();
+    select.value = value;
+    updatePlanUI();
+    if (lastAnalysis) executarAnaliseDemonstrativa(...lastAnalysis);
+});
